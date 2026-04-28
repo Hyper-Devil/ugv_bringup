@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>ugv_bringup</name>
+  <version>0.1.0</version>
+  <description>UGV 全传感器启动包，含话题健康检查节点</description>
+  <maintainer email="www.39532089@gmail.com">ugv</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>can_msgs</depend>
+  <depend>message_filters</depend>
+</package>

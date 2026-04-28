@@ -1,0 +1,28 @@
+<launch>
+    <!-- 强制设置全局不使用仿真时间-->
+    <param name="/use_sim_time" value="false" />
+
+    <!-- 启动惯导 -->
+    <include file="$(find asensing_ros_driver)/launch/ins5711DAA.launch" />
+
+    <!-- 启动海康相机 -->
+    <include file="$(find hikrobot_camera)/launch/hikrobot_camera_left_only.launch" />
+
+    <!-- 启动速腾聚创雷达 -->
+    <include file="$(find rslidar_sdk)/launch/start.launch" />
+
+    <!-- 启动大疆 Livox 雷达 -->
+    <include file="$(find livox_ros_driver2)/launch_ROS1/msg_HAP.launch" />
+
+    <!-- 启动 CAN 记录 -->
+    <include file="$(find canbus_record)/launch/canbus_record.launch" />
+
+    <!-- 启动 Livox 自定义点云转 PointCloud2 -->
+    <node pkg="livox_to_pointcloud2" type="livox_to_pointcloud2_node" name="livox_to_pointcloud2_node" output="log" />
+
+    <!-- 启动 FAST-LIO-SAM，并传递参数 -->
+    <!-- <include file="$(find fast_lio_sam)/launch/mapping_rs.launch">
+        <arg name="use_sim_time" value="false" />
+        <arg name="rviz" value="false" />
+    </include> -->
+</launch>

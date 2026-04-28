@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# ROS build artifacts
+*.pyc
+devel/
+build/
+install/
+*.orig
+
+# IDE
+.vscode/
+.idea/
